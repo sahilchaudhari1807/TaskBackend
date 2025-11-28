@@ -10,19 +10,25 @@ connectDB();
 
 const app = express();
 
-app.use(cors({
-  origin: "https://printtask.netlify.app", // your frontend deployed URL
-  credentials: true
-}));
+app.use(
+  cors({
+    origin: "https://printtask.netlify.app", // frontend
+    methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
+    allowedHeaders: "Content-Type, Authorization",
+    credentials: true,
+  })
+);
+
+app.options("*", cors());
 
 app.use(express.json());
 
 app.get("/", (req, res) => {
-  res.send("Backend running successfully 🚀");
+  res.send("Backend working 🚀");
 });
 
 app.use("/api/auth", authRoutes);
 app.use("/api/tasks", taskRoutes);
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on PORT ${PORT}`));
+app.listen(PORT, () => console.log(`Server running on ${PORT}`));
