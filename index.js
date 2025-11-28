@@ -9,12 +9,20 @@ dotenv.config();
 connectDB();
 
 const app = express();
-app.use(cors());
+
+app.use(cors({
+  origin: "https://printtask.netlify.app", // your frontend deployed URL
+  credentials: true
+}));
+
 app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.send("Backend running successfully 🚀");
+});
 
 app.use("/api/auth", authRoutes);
 app.use("/api/tasks", taskRoutes);
 
-app.listen(process.env.PORT, () =>
-  console.log(`Server running on PORT ${process.env.PORT}`)
-);
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log(`Server running on PORT ${PORT}`));
